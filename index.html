@@ -51,22 +51,23 @@
   /* ---------- layout ---------- */
   main{position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:40px 22px 70px}
 
-  .top{display:flex; align-items:center; gap:14px; margin-bottom:clamp(40px,9vh,84px)}
-  .mark{position:relative; width:62px; height:62px; flex:none}
-  .mark img{width:62px; height:62px; display:block; border-radius:16px; position:relative; z-index:2;
-    box-shadow:0 10px 30px rgba(87,60,200,.45), 0 0 0 1px rgba(255,255,255,.06) inset}
+  .brandrow{display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:clamp(20px,3.5vh,32px)}
+  .mark{position:relative; width:96px; height:96px; flex:none; animation:float 7s ease-in-out infinite}
+  .mark img{width:96px; height:96px; display:block; border-radius:24px; position:relative; z-index:2;
+    box-shadow:0 18px 46px rgba(87,60,200,.5), 0 0 0 1px rgba(255,255,255,.08) inset}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .mark::after{
     content:""; position:absolute; inset:-14px; border-radius:50%; z-index:1;
     background:conic-gradient(from 0deg, rgba(139,108,255,.55), rgba(63,208,255,.45), rgba(199,107,255,.5), rgba(139,108,255,.55));
     filter:blur(16px); opacity:.55; animation:spin 14s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
-  .word{font-weight:800; font-size:1.15rem; letter-spacing:.42em; text-transform:uppercase;
+  .word{font-weight:800; font-size:clamp(1.25rem,3.6vw,1.6rem); letter-spacing:.34em; text-transform:uppercase;
     background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;
     padding-inline-start:.42em}
 
   /* ---------- hero ---------- */
-  .hero{text-align:center; margin-bottom:clamp(34px,7vh,64px)}
+  .hero{text-align:center; margin-bottom:clamp(30px,6vh,56px); padding-top:clamp(4px,2vh,18px)}
   h1{
     font-size:clamp(2rem,6.2vw,3.4rem); line-height:1.3; margin:0 0 14px; font-weight:800; letter-spacing:-.01em;
     background:linear-gradient(180deg,#fff 30%, #cfc4ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
@@ -131,18 +132,19 @@
   .js .hero .lede{animation-delay:.08s}
   .js .hero .cta-wrap{animation-delay:.16s}
   @keyframes rise{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
-  .js .top{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .js .brandrow{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 
   @media (max-width:640px){
     .grid{grid-template-columns:1fr}
-    .mark,.mark img{width:54px; height:54px}
+    .mark,.mark img{width:76px; height:76px}
+    .mark img{border-radius:20px}
     .dl{width:100%; padding:18px 24px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .mark::after,.pulse{animation:none}
+    .mark::after,.pulse,.mark{animation:none}
     .js .reveal{opacity:1; transform:none}
-    .js .hero h1,.js .hero .lede,.js .hero .cta-wrap,.js .top{animation:none}
+    .js .hero h1,.js .hero .lede,.js .hero .cta-wrap,.js .brandrow{animation:none}
     .dl:hover{transform:none}
     .card:hover{transform:none}
   }
@@ -154,12 +156,11 @@
 <div id="glow" aria-hidden="true"></div>
 
 <main>
-  <div class="top">
-    <div class="mark"><img src="icon.png" width="62" height="62" alt="MADAR"></div>
-    <div class="word">MADAR</div>
-  </div>
-
   <section class="hero">
+    <div class="brandrow">
+      <div class="mark"><img src="icon.png" width="96" height="96" alt="MADAR"></div>
+      <div class="word">MADAR</div>
+    </div>
     <h1>تطبيق واحد لشغلك كله</h1>
     <p class="lede">مهامك وأهدافك وأفكارك ومشاريعك وملاحظاتك في مكان واحد، ومعاهم مساعد ذكي بيفهم عربي.</p>
 
