@@ -3,86 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مدار — تطبيق واحد لشغلك كله</title>
+<title>MADAR — تطبيق واحد لشغلك كله</title>
 <meta name="description" content="مدار: مهامك وأهدافك وأفكارك ومشاريعك وملاحظاتك في مكان واحد، ومعاهم مساعد ذكي بيفهم عربي.">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%236657E8' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%236657E8'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07061a">
+<link rel="icon" href="icon.png">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --bg:#0d0c16; --card:#17162a; --ink:#f4f3ff; --muted:#a5a2c0;
-    --brand:#6657E8; --brand-soft:#8b7ff2; --line:#26243d;
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#f7f6ff; --card:#ffffff; --ink:#15142a; --muted:#5d5a7a; --line:#e6e3f7; }
+    --bg:#07061a;
+    --ink:#f2f0ff;
+    --muted:#a9a5cd;
+    --violet:#8b6cff;
+    --cyan:#3fd0ff;
+    --magenta:#c76bff;
+    --line:rgba(150,140,255,.16);
+    --card:rgba(18,16,44,.55);
+    --radius:20px;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    background:var(--bg); color:var(--ink);
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
     font-family:"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
-    line-height:1.75; -webkit-font-smoothing:antialiased;
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
-    padding:32px 20px;
+    line-height:1.8; -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-  main{width:100%; max-width:640px}
-  .brand{display:flex; align-items:center; gap:12px; margin-bottom:22px}
-  .brand svg{width:44px;height:44px;flex:none}
-  .brand b{font-size:1.35rem; letter-spacing:.5px}
-  .brand span{color:var(--muted); font-size:.95rem}
-  h1{font-size:clamp(1.7rem,5vw,2.3rem); line-height:1.35; margin:0 0 12px; font-weight:800}
-  .lede{color:var(--muted); font-size:1.05rem; margin:0 0 26px}
-  ul{list-style:none; padding:0; margin:0 0 26px; display:grid; gap:10px}
-  li{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:1rem}
-  li b{color:var(--brand-soft); font-weight:700}
-  @media (prefers-color-scheme: light){ li b{color:var(--brand)} }
-  .dl{display:block; text-align:center; text-decoration:none; background:var(--brand); color:#fff;
-      font-weight:800; font-size:1.15rem; padding:18px 20px; border-radius:16px; border:0}
-  .dl small{display:block; font-weight:600; font-size:.85rem; opacity:.9; margin-top:2px}
-  .meta{color:var(--muted); font-size:.92rem; text-align:center; margin:12px 0 0}
-  .meta a{color:var(--brand-soft)}
-  @media (prefers-color-scheme: light){ .meta a{color:var(--brand)} }
-  .hint{color:var(--muted); font-size:.9rem; margin:18px 0 0; text-align:center}
-  footer{color:var(--muted); font-size:.82rem; margin-top:34px; padding-top:18px; border-top:1px solid var(--line); text-align:center}
+  a{color:inherit}
+
+  /* ---------- background layers ---------- */
+  #bg{position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block}
+  .veil{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 50% -5%, rgba(139,108,255,.28), transparent 70%),
+      radial-gradient(45% 40% at 85% 15%, rgba(63,208,255,.16), transparent 70%),
+      radial-gradient(50% 40% at 10% 30%, rgba(199,107,255,.14), transparent 70%),
+      linear-gradient(180deg, rgba(7,6,26,.15) 0%, rgba(7,6,26,.75) 55%, rgba(7,6,26,.97) 100%);
+  }
+  #glow{
+    position:fixed; z-index:1; width:520px; height:520px; border-radius:50%;
+    pointer-events:none; opacity:0; transition:opacity .6s ease;
+    background:radial-gradient(circle, rgba(139,108,255,.16), rgba(63,208,255,.07) 45%, transparent 70%);
+    transform:translate(-50%,-50%); will-change:transform;
+  }
+  @media (hover:hover) and (pointer:fine){ #glow{opacity:1} }
+
+  /* ---------- layout ---------- */
+  main{position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:40px 22px 70px}
+
+  .top{display:flex; align-items:center; gap:14px; margin-bottom:clamp(40px,9vh,84px)}
+  .mark{position:relative; width:62px; height:62px; flex:none}
+  .mark img{width:62px; height:62px; display:block; border-radius:16px; position:relative; z-index:2;
+    box-shadow:0 10px 30px rgba(87,60,200,.45), 0 0 0 1px rgba(255,255,255,.06) inset}
+  .mark::after{
+    content:""; position:absolute; inset:-14px; border-radius:50%; z-index:1;
+    background:conic-gradient(from 0deg, rgba(139,108,255,.55), rgba(63,208,255,.45), rgba(199,107,255,.5), rgba(139,108,255,.55));
+    filter:blur(16px); opacity:.55; animation:spin 14s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .word{font-weight:800; font-size:1.15rem; letter-spacing:.42em; text-transform:uppercase;
+    background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    padding-inline-start:.42em}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center; margin-bottom:clamp(34px,7vh,64px)}
+  h1{
+    font-size:clamp(2rem,6.2vw,3.4rem); line-height:1.3; margin:0 0 14px; font-weight:800; letter-spacing:-.01em;
+    background:linear-gradient(180deg,#fff 30%, #cfc4ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lede{color:var(--muted); font-size:clamp(1rem,2.4vw,1.18rem); margin:0 auto; max-width:34em}
+
+  .cta-wrap{margin-top:30px; display:flex; flex-direction:column; align-items:center; gap:14px}
+  .dl{
+    position:relative; display:inline-block; text-align:center; text-decoration:none; color:#fff;
+    font-weight:800; font-size:1.15rem; padding:19px 46px; border-radius:999px; overflow:hidden;
+    background:linear-gradient(100deg,#7a5cff 0%, #9a6bff 40%, #38c9ff 100%);
+    box-shadow:0 14px 40px rgba(110,80,255,.42), 0 0 0 1px rgba(255,255,255,.12) inset;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+    isolation:isolate;
+  }
+  .dl span{position:relative; z-index:2; display:block}
+  .dl small{display:block; font-weight:600; font-size:.82rem; opacity:.92; margin-top:3px; letter-spacing:.01em}
+  .dl::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(110deg,transparent 20%, rgba(255,255,255,.45) 48%, transparent 62%);
+    transform:translateX(-120%); transition:transform .8s ease;
+  }
+  .dl:hover{transform:translateY(-2px) scale(1.015); box-shadow:0 20px 50px rgba(110,80,255,.55), 0 0 0 1px rgba(255,255,255,.18) inset}
+  .dl:hover::before{transform:translateX(120%)}
+  .dl:active{transform:translateY(0) scale(.995)}
+  .dl:focus-visible{outline:3px solid var(--cyan); outline-offset:4px}
+  .pulse{position:absolute; inset:-2px; border-radius:999px; z-index:0; pointer-events:none;
+    box-shadow:0 0 0 0 rgba(139,108,255,.55); animation:pulse 3.2s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(139,108,255,.5)}70%{box-shadow:0 0 0 22px rgba(139,108,255,0)}100%{box-shadow:0 0 0 0 rgba(139,108,255,0)}}
+
+  .meta{color:var(--muted); font-size:.92rem; margin:0; text-align:center}
+  .meta a{color:#b9a8ff; text-decoration:none; border-bottom:1px solid rgba(185,168,255,.3); transition:color .2s,border-color .2s}
+  .meta a:hover{color:#dcd2ff; border-color:rgba(220,210,255,.7)}
+  .sep{opacity:.4; margin:0 .5em}
+
+  /* ---------- features ---------- */
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:clamp(38px,8vh,70px)}
+  .card{
+    position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    overflow:hidden; transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s;
+  }
+  .card::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .35s;
+    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), rgba(139,108,255,.16), transparent 65%);
+  }
+  .card:hover{transform:translateY(-4px); border-color:rgba(160,140,255,.42); box-shadow:0 18px 40px rgba(30,20,80,.45)}
+  .card:hover::after{opacity:1}
+  .card b{display:inline-block; color:#c9bcff; font-weight:800; margin-left:.35em}
+  .card p{margin:0; color:#e6e2ff; font-size:1rem}
+  .card .ico{width:26px; height:26px; margin-bottom:10px; display:block; opacity:.9}
+
+  /* ---------- footer ---------- */
+  .hint{color:var(--muted); font-size:.9rem; text-align:center; margin:26px 0 0}
+  footer{color:var(--muted); font-size:.82rem; margin-top:44px; padding-top:20px; border-top:1px solid var(--line); text-align:center}
+  footer p{margin:.35em 0}
+
+  /* ---------- motion (only when JS is on) ---------- */
+  .js .reveal{opacity:0; transform:translateY(18px)}
+  .js .reveal.in{opacity:1; transform:none; transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js .hero h1, .js .hero .lede, .js .hero .cta-wrap{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero .lede{animation-delay:.08s}
+  .js .hero .cta-wrap{animation-delay:.16s}
+  @keyframes rise{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
+  .js .top{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .mark,.mark img{width:54px; height:54px}
+    .dl{width:100%; padding:18px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .mark::after,.pulse{animation:none}
+    .js .reveal{opacity:1; transform:none}
+    .js .hero h1,.js .hero .lede,.js .hero .cta-wrap,.js .top{animation:none}
+    .dl:hover{transform:none}
+    .card:hover{transform:none}
+  }
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+
 <main>
-  <div class="brand">
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="25" fill="none" stroke="var(--brand)" stroke-width="5"/>
-      <ellipse cx="32" cy="32" rx="31" ry="12" fill="none" stroke="var(--brand)" stroke-width="3" opacity=".55"/>
-      <circle cx="32" cy="32" r="7" fill="var(--brand)"/>
-    </svg>
-    <div><b>مدار</b><br><span>MADAR</span></div>
+  <div class="top">
+    <div class="mark"><img src="icon.png" width="62" height="62" alt="MADAR"></div>
+    <div class="word">MADAR</div>
   </div>
 
-  <h1>تطبيق واحد لشغلك كله</h1>
-  <p class="lede">مهامك وأهدافك وأفكارك ومشاريعك وملاحظاتك في مكان واحد، ومعاهم مساعد ذكي بيفهم عربي.</p>
+  <section class="hero">
+    <h1>تطبيق واحد لشغلك كله</h1>
+    <p class="lede">مهامك وأهدافك وأفكارك ومشاريعك وملاحظاتك في مكان واحد، ومعاهم مساعد ذكي بيفهم عربي.</p>
 
+    <div class="cta-wrap">
+      <a class="dl" href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.5/MADAR-0.2.5-android.apk">
+        <i class="pulse" aria-hidden="true"></i>
+        <span>نزّل مدار
+          <small>أندرويد · الإصدار <bdi dir="ltr">0.2.5</bdi> · حوالي ٢٠ ميجا</small>
+        </span>
+      </a>
+      <p class="meta">
+        للأجهزة القديمة (<bdi dir="ltr">32-bit</bdi>): <a href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.5/MADAR-0.2.5-android-arm32.apk">نسخة أخف</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/AhmedDevX/madar-releases/releases">كل الإصدارات</a>
+      </p>
+    </div>
+  </section>
 
-  <a class="dl" href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.5/MADAR-0.2.5-android.apk">
-    نزّل مدار
-    <small>أندرويد · الإصدار <bdi dir="ltr">0.2.5</bdi> · حوالي ٢٠ ميجا</small>
-  </a>
+  <div class="grid">
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#a48bff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg>
+      <p><b>مساحة واحدة:</b> مهام، أهداف، مشاريع، أفكار، وملاحظات — بدل ما تدوّر في خمس تطبيقات.</p>
+    </article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7fd8ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+      <p><b>مساعد ذكي:</b> اسأله عن يومك، أو قوله «حوّل ده لمهام». بيقولك هيعمل إيه الأول، وإنت اللي توافق.</p>
+    </article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#c79bff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <p><b>تكتب أو تتكلم:</b> في المحادثة تقدر تسجّل صوتك وهو يحوّله نص.</p>
+    </article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#8fb7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 9.5a3.5 3.5 0 0 1 .5 7"/><path d="M12 12v6m0 0-2.2-2.2M12 18l2.2-2.2"/></svg>
+      <p><b>شغّال أوفلاين:</b> كمّل شغلك وإنت بدون نت، وأول ما النت يرجع بيزامن لوحده.</p>
+    </article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#9d8bff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 7.6-7 9.5-4-1.9-7-5.1-7-9.5V6z"/><path d="M9.5 12.2l1.8 1.8 3.4-3.6"/></svg>
+      <p><b>قفل بالبصمة:</b> لو حبيت، مدار يقفل نفسه ويطلب بصمتك.</p>
+    </article>
+  </div>
 
-  <p class="meta">
-    للأجهزة القديمة (<bdi dir="ltr">32-bit</bdi>): <a href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.5/MADAR-0.2.5-android-arm32.apk">نسخة أخف</a>
-    · <a href="https://github.com/AhmedDevX/madar-releases/releases">كل الإصدارات</a>
-  </p>
+  <p class="hint reveal">نزّل الملف وافتحه. لو ظهر تحذير، اختار «السماح بالتثبيت من هذا المصدر».</p>
 
-  <ul>
-    <li><b>مساحة واحدة:</b> مهام، أهداف، مشاريع، أفكار، وملاحظات — بدل ما تدوّر في خمس تطبيقات.</li>
-    <li><b>مساعد ذكي:</b> اسأله عن يومك، أو قوله «حوّل ده لمهام». بيقولك هيعمل إيه الأول، وإنت اللي توافق.</li>
-    <li><b>تكتب أو تتكلم:</b> في المحادثة تقدر تسجّل صوتك وهو يحوّله نص.</li>
-    <li><b>شغّال أوفلاين:</b> كمّل شغلك وإنت بدون نت، وأول ما النت يرجع بيزامن لوحده.</li>
-    <li><b>قفل بالبصمة:</b> لو حبيت، مدار يقفل نفسه ويطلب بصمتك.</li>
-  </ul>
-  <p class="hint">نزّل الملف وافتحه. لو ظهر تحذير، اختار «السماح بالتثبيت من هذا المصدر».</p>
-
-  <footer>
-    مدار لسه في بدايته (<bdi dir="ltr">0.2.5</bdi>) — فيه حاجات لسه بتتبني، وبنحدّث كل فترة.<br>
-    الصفحة دي مش بتجمع أي حاجة عنك: مفيش تحليلات، مفيش تتبع، مفيش كوكيز.
+  <footer class="reveal">
+    <p>مدار لسه في بدايته (<bdi dir="ltr">0.2.5</bdi>) — فيه حاجات لسه بتتبني، وبنحدّث كل فترة.</p>
+    <p>الصفحة دي مش بتجمع أي حاجة عنك: مفيش تحليلات، مفيش تتبع، مفيش كوكيز.</p>
   </footer>
 </main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- reveal on scroll ---- */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var i = Array.prototype.indexOf.call(items, e.target);
+          e.target.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---- pointer spotlight on cards ---- */
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (ev) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---- cursor glow ---- */
+  var glow = document.getElementById('glow');
+  var gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy, glowOn = false;
+  window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; glowOn = true; }, { passive: true });
+
+  /* ---- orbit background ---- */
+  var canvas = document.getElementById('bg');
+  var ctx = canvas.getContext('2d');
+  var w = 0, h = 0, dpr = 1;
+  var stars = [], orbits = [], t = 0;
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  function build() {
+    var count = Math.min(110, Math.round((w * h) / 16000));
+    stars = [];
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.5 + 0.35,
+        a: Math.random() * 0.55 + 0.15,
+        s: Math.random() * 0.22 + 0.05,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+    orbits = [
+      { cx: w * 0.5, cy: h * 0.30, rx: Math.min(w, 900) * 0.44, ry: Math.min(w, 900) * 0.15, rot: -0.18, speed: 0.00022, hue: 'rgba(139,108,255,.30)' },
+      { cx: w * 0.5, cy: h * 0.30, rx: Math.min(w, 900) * 0.58, ry: Math.min(w, 900) * 0.20, rot: 0.22, speed: -0.00016, hue: 'rgba(63,208,255,.22)' },
+      { cx: w * 0.5, cy: h * 0.30, rx: Math.min(w, 900) * 0.72, ry: Math.min(w, 900) * 0.25, rot: -0.42, speed: 0.00011, hue: 'rgba(199,107,255,.16)' }
+    ];
+  }
+
+  function frame() {
+    t += 1;
+    ctx.clearRect(0, 0, w, h);
+
+    // stars
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.y -= s.s;
+      if (s.y < -2) { s.y = h + 2; s.x = Math.random() * w; }
+      var tw = 0.55 + 0.45 * Math.sin(t * 0.012 + s.ph);
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(214,206,255,' + (s.a * tw).toFixed(3) + ')';
+      ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+      ctx.fill();
+    }
+
+    // orbit rings
+    for (var k = 0; k < orbits.length; k++) {
+      var o = orbits[k];
+      var a = t * o.speed;
+      ctx.save();
+      ctx.translate(o.cx, o.cy);
+      ctx.rotate(o.rot);
+      ctx.beginPath();
+      ctx.strokeStyle = o.hue;
+      ctx.lineWidth = 1.1;
+      ctx.ellipse(0, 0, o.rx, o.ry, a, 0, 6.2832);
+      ctx.stroke();
+      // a dot travelling the ring
+      var px = Math.cos(a * 6.2) * o.rx, py = Math.sin(a * 6.2) * o.ry;
+      ctx.beginPath();
+      ctx.fillStyle = k === 0 ? 'rgba(190,170,255,.85)' : (k === 1 ? 'rgba(120,225,255,.75)' : 'rgba(215,150,255,.6)');
+      ctx.arc(px, py, 2.4, 0, 6.2832);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // cursor glow easing
+    if (glow && glowOn) {
+      gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
+      glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px) translate(-50%,-50%)';
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  var raf = null;
+  function start() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+  size();
+  if (reduce) {
+    frame(); stop();               // one static frame
+  } else {
+    start();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+  }
+
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { size(); if (reduce) { frame(); stop(); } }, 180);
+  });
+})();
+</script>
 </body>
 </html>
