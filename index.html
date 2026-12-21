@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار — تطبيق واحد لشغلك كله</title>
+<meta name="description" content="مدار: مهامك وأهدافك وأفكارك ومشاريعك وملاحظاتك في مكان واحد، ومعاهم مساعد ذكي بيفهم عربي.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%236657E8' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%236657E8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d0c16; --card:#17162a; --ink:#f4f3ff; --muted:#a5a2c0;
+    --brand:#6657E8; --brand-soft:#8b7ff2; --line:#26243d;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f6ff; --card:#ffffff; --ink:#15142a; --muted:#5d5a7a; --line:#e6e3f7; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:32px 20px;
+  }
+  main{width:100%; max-width:640px}
+  .brand{display:flex; align-items:center; gap:12px; margin-bottom:22px}
+  .brand svg{width:44px;height:44px;flex:none}
+  .brand b{font-size:1.35rem; letter-spacing:.5px}
+  .brand span{color:var(--muted); font-size:.95rem}
+  h1{font-size:clamp(1.7rem,5vw,2.3rem); line-height:1.35; margin:0 0 12px; font-weight:800}
+  .lede{color:var(--muted); font-size:1.05rem; margin:0 0 26px}
+  ul{list-style:none; padding:0; margin:0 0 30px; display:grid; gap:10px}
+  li{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:1rem}
+  li b{color:var(--brand-soft); font-weight:700}
+  @media (prefers-color-scheme: light){ li b{color:var(--brand)} }
+  .dl{display:block; text-align:center; text-decoration:none; background:var(--brand); color:#fff;
+      font-weight:800; font-size:1.15rem; padding:18px 20px; border-radius:16px; border:0}
+  .dl small{display:block; font-weight:600; font-size:.85rem; opacity:.9; margin-top:2px}
+  .meta{color:var(--muted); font-size:.92rem; text-align:center; margin:12px 0 0}
+  .meta a{color:var(--brand-soft)}
+  @media (prefers-color-scheme: light){ .meta a{color:var(--brand)} }
+  .hint{color:var(--muted); font-size:.9rem; margin:18px 0 0; text-align:center}
+  footer{color:var(--muted); font-size:.82rem; margin-top:34px; padding-top:18px; border-top:1px solid var(--line); text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="25" fill="none" stroke="var(--brand)" stroke-width="5"/>
+      <ellipse cx="32" cy="32" rx="31" ry="12" fill="none" stroke="var(--brand)" stroke-width="3" opacity=".55"/>
+      <circle cx="32" cy="32" r="7" fill="var(--brand)"/>
+    </svg>
+    <div><b>مدار</b><br><span>MADAR</span></div>
+  </div>
+
+  <h1>تطبيق واحد لشغلك كله</h1>
+  <p class="lede">مهامك وأهدافك وأفكارك ومشاريعك وملاحظاتك في مكان واحد، ومعاهم مساعد ذكي بيفهم عربي.</p>
+
+  <ul>
+    <li><b>مساحة واحدة:</b> مهام، أهداف، مشاريع، أفكار، وملاحظات — بدل ما تدوّر في خمس تطبيقات.</li>
+    <li><b>مساعد ذكي:</b> اسأله عن يومك، أو قوله «حوّل ده لمهام». بيقولك هيعمل إيه الأول، وإنت اللي توافق.</li>
+    <li><b>تكتب أو تتكلم:</b> في المحادثة تقدر تسجّل صوتك وهو يحوّله نص.</li>
+    <li><b>شغّال أوفلاين:</b> كمّل شغلك وإنت بدون نت، وأول ما النت يرجع بيزامن لوحده.</li>
+    <li><b>قفل بالبصمة:</b> لو حبيت، مدار يقفل نفسه ويطلب بصمتك.</li>
+  </ul>
+
+  <a class="dl" href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.5/MADAR-0.2.5-android.apk">
+    نزّل مدار
+    <small>أندرويد · الإصدار 0.2.5 · حوالي ٢٠ ميجا</small>
+  </a>
+
+  <p class="meta">
+    للأجهزة القديمة (32-bit): <a href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.5/MADAR-0.2.5-android-arm32.apk">نسخة أخف</a>
+    · <a href="https://github.com/AhmedDevX/madar-releases/latest">كل الإصدارات</a>
+  </p>
+
+  <p class="hint">نزّل الملف وافتحه. لو ظهر تحذير، اختار «السماح بالتثبيت من هذا المصدر».</p>
+
+  <footer>
+    مدار لسه في بدايته (0.2.5) — فيه حاجات لسه بتتبني، وبنحدّث كل فترة.<br>
+    الصفحة دي مش بتجمع أي حاجة عنك: مفيش تحليلات، مفيش تتبع، مفيش كوكيز.
+  </footer>
+</main>
+</body>
+</html>
