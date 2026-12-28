@@ -171,6 +171,34 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .band{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Motion, in the spirit of the reference: the page arrives in staggered
+   steps as you scroll, cards lift under the pointer, and one accent colour
+   carries the headings and the key numbers. Nothing moves for anyone who
+   asked for reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(18px);
+      transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .rv.in{opacity:1;transform:none}
+  .card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,border-color .35s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(41,28,120,.16);
+      border-color:rgba(102,87,232,.32)}
+  .btn,.btn2,.pill{transition:transform .25s ease,box-shadow .25s ease}
+  .btn:hover,.btn2:hover,.pill:hover{transform:translateY(-2px)}
+  .btn:active,.btn2:active{transform:translateY(0) scale(.985)}
+  .step{transition:transform .3s ease}
+  .step:hover{transform:translateX(-4px)}
+  .dlcard{transition:transform .3s ease,border-color .3s ease}
+  .dlcard:hover{transform:translateY(-4px);border-color:rgba(102,87,232,.32)}
+}
+h2 em{font-style:normal;color:var(--violet-ink)}
+.band h2 em,.dl h2 em{background:linear-gradient(120deg,#5A48E0,#3979EF 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .band h2 em,html[data-theme="dark"] .dl h2 em{
+  background:linear-gradient(120deg,var(--violet-ink),#7FA8FF 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -229,14 +257,14 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
   <section class="band">
     <div>
-      <h2>من المتصفح، على أي جهاز</h2>
+      <h2>من المتصفح، <em>على أي جهاز</em></h2>
       <p>نفس التطبيق ونفس حسابك ونفس البيانات، من غير ما تنزّل حاجة. مناسب للابتوب أو جهاز مش أندرويد.</p>
     </div>
     <a class="btn" href="./app/">افتح نسخة الويب</a>
   </section>
 
   <section class="dl" id="download">
-    <h2>نزّل مدار</h2>
+    <h2>نزّل <em>مدار</em></h2>
     <p class="sub">أندرويد · الإصدار 0.2.7</p>
     <div class="dlgrid">
       <a class="dlcard" href="https://github.com/AhmedDevX/madar-releases/releases/download/v0.2.7/MADAR-0.2.7-android.apk">
@@ -285,6 +313,38 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     if (mq.addEventListener) mq.addEventListener('change', onChange);
     else if (mq.addListener) mq.addListener(onChange);
   }
+})();
+</script>
+
+<script>
+(function(){
+  // The reveal is additive: without this script, or with reduced motion, the
+  // page is simply there, fully visible.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var targets = [];
+  function stage(sel){
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.add('rv');
+      els[i].style.transitionDelay = Math.min(i * 70, 350) + 'ms';
+      targets.push(els[i]);
+    }
+  }
+  stage('.hero > *');
+  stage('.worlds .card');
+  stage('.assist .step');
+  stage('.trust .chip');
+  stage('.dlcard');
+  var io = new IntersectionObserver(function(entries){
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('in');
+        io.unobserve(entries[i].target);
+      }
+    }
+  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
+  for (var j = 0; j < targets.length; j++) io.observe(targets[j]);
 })();
 </script>
 </body>
